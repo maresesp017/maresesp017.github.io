@@ -1,0 +1,301 @@
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #87ceeb, #ffa500, #32cd32);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-size: 3em;
+  color: #ff1493;
+  text-shadow: 3px 3px #fff;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 1.5em;
+  margin: 10px;
+  padding: 15px 25px;
+  background: linear-gradient(45deg, #4caf50, #45a049);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px #388e3c;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px #2e7d32;
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px #388e3c;
+}
+
+#menu, #game, #medals {
+  display: none;
+}
+
+#menu {
+  display: block;
+}
+
+#table-selection {
+  margin: 20px 0;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+.card {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(45deg, #ffeb3b, #ff9800);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: transform 0.3s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+  background: linear-gradient(45deg, #2196f3, #21cbf3);
+}
+
+.card.matched {
+  background: linear-gradient(45deg, #4caf50, #45a049);
+  cursor: default;
+}
+
+#score, #time, #message {
+  font-size: 1.5em;
+  margin: 10px 0;
+}
+
+#medals-list {
+  margin: 20px 0;
+}
+
+.medal {
+  font-size: 2em;
+  margin: 10px;
+  display: inline-block;
+}
+
+.earned {
+  color: gold;
+  text-shadow: 2px 2px #fff;
+}
+
+.not-earned {
+  color: #ccc;
+}
+
+.celebration {
+  animation: celebrate 2s;
+}
+
+@keyframes celebrate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+  }
+  .card {
+    width: 60px;
+    height: 60px;
+    font-size: 1.2em;
+  }
+  button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+  }
+}
+
+.home-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(45deg, #2196f3, #21cbf3);
+  border: none;
+  color: white;
+  font-size: 1em;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+.home-btn:hover {
+  transform: scale(1.05);
+}
+
+.main-menu {
+  background: linear-gradient(135deg, #74b9ff, #81ecec, #ffeaa7, #fab1a0);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  text-align: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+.main-menu h1 {
+  color: #fff;
+  font-size: 3em;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 10px;
+}
+
+.main-menu p {
+  color: #fff;
+  font-size: 1.5em;
+  margin-bottom: 30px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-buttons button {
+  background: linear-gradient(45deg, #ff6f00, #ff9100);
+  color: white;
+  font-size: 1.5em;
+  padding: 20px 40px;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 5px #cc5500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.menu-buttons button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px #cc5500;
+}
+
+.menu-buttons button:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px #cc5500;
+}
+
+.subject-symbols {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.subject-symbols span {
+  position: absolute;
+  display: block;
+  font-size: 2.5rem;
+  animation: floatSubjects 18s linear infinite;
+  opacity: 0.8;
+}
+
+.subject-symbols span:nth-child(1) { left: 10%; animation-delay: 0s; color: #ff4081; }
+.subject-symbols span:nth-child(2) { left: 20%; animation-delay: 2s; color: #ffeb3b; }
+.subject-symbols span:nth-child(3) { left: 35%; animation-delay: 4s; color: #4caf50; }
+.subject-symbols span:nth-child(4) { left: 50%; animation-delay: 6s; color: #2196f3; }
+.subject-symbols span:nth-child(5) { left: 65%; animation-delay: 8s; color: #ff9800; }
+.subject-symbols span:nth-child(6) { left: 80%; animation-delay: 10s; color: #9c27b0; }
+.subject-symbols span:nth-child(7) { left: 25%; animation-delay: 12s; color: #00bcd4; }
+.subject-symbols span:nth-child(8) { left: 40%; animation-delay: 14s; color: #f50057; }
+.subject-symbols span:nth-child(9) { left: 70%; animation-delay: 16s; color: #cddc39; }
+.subject-symbols span:nth-child(10) { left: 90%; animation-delay: 3s; color: #03a9f4; }
+.subject-symbols span:nth-child(11) { left: 5%; animation-delay: 5s; color: #8bc34a; }
+.subject-symbols span:nth-child(12) { left: 55%; animation-delay: 7s; color: #ff5722; }
+
+@keyframes floatSubjects {
+  0% { transform: translateY(120vh) rotate(0deg); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0.6; }
+}
+
+.main-menu h1, .main-menu p, .menu-buttons {
+  position: relative;
+  z-index: 2;
+}
+.math-symbols {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.math-symbols span {
+  position: absolute;
+  display: block;
+  font-size: 2.5rem;
+  animation: floatSymbols 15s linear infinite;
+  opacity: 0.8;
+}
+
+/* Posiciones, colores y tiempos distintos para cada símbolo */
+.math-symbols span:nth-child(1) { left: 10%; animation-delay: 0s; color: #ff4081; }
+.math-symbols span:nth-child(2) { left: 25%; animation-delay: 2s; color: #ffeb3b; }
+.math-symbols span:nth-child(3) { left: 40%; animation-delay: 4s; color: #4caf50; }
+.math-symbols span:nth-child(4) { left: 55%; animation-delay: 6s; color: #2196f3; }
+.math-symbols span:nth-child(5) { left: 70%; animation-delay: 8s; color: #ff9800; }
+.math-symbols span:nth-child(6) { left: 85%; animation-delay: 10s; color: #9c27b0; }
+.math-symbols span:nth-child(7) { left: 50%; animation-delay: 5s; color: #00bcd4; }
+
+@keyframes floatSymbols {
+  0% {
+    transform: translateY(120vh) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0.6;
+  }
+}
+
+/* Asegura que el contenido quede encima del fondo animado */
+h1, #menu, #game, #medals {
+  position: relative;
+  z-index: 2;
+}
